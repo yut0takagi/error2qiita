@@ -44,7 +44,7 @@ export async function explainErrorViaOpenAI({ rawError, framework, apiKey, model
   }
   const data = await res.json();
   const content: string = data.choices?.[0]?.message?.content ?? '';
-  let jsonText = stripCodeFences(content);
+  const jsonText = stripCodeFences(content);
   try {
     const parsed = JSON.parse(jsonText) as { title: string; body: string; tags?: string[] };
     return {
@@ -52,7 +52,7 @@ export async function explainErrorViaOpenAI({ rawError, framework, apiKey, model
       body: parsed.body?.trim() || '',
       tags: (parsed.tags || []).map((t) => ({ name: String(t) }))
     };
-  } catch (e) {
+  } catch {
     // Fallback: wrap content as body
     return { title: 'エラーの原因と対処法', body: content, tags: framework ? [{ name: framework }] : [] };
   }
