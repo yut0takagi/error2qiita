@@ -35,7 +35,7 @@ export function generateArticle(input: {
 
   const tags = [
     framework ? { name: framework } : undefined,
-    errorCode ? { name: errorCode.toLowerCase().replace(/[^a-z0-9_\-]/gi, '-') } : undefined,
+    errorCode ? { name: errorCode.toLowerCase().replace(/[^a-z0-9_-]/gi, '-') } : undefined,
     { name: 'エラー対処' }
   ].filter(Boolean) as { name: string }[];
 
