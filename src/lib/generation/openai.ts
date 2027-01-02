@@ -20,7 +20,7 @@ export async function explainErrorViaOpenAI({ rawError, framework, apiKey, model
   const usr = `フレームワーク: ${framework || '不明'}\n--- エラー全文 ---\n${rawError}`;
 
   const endpoint = 'https://api.openai.com/v1/chat/completions';
-  const chosenModel = model || (import.meta.env.VITE_OPENAI_MODEL as string) || 'gpt-4o-mini';
+  const chosenModel = model || (import.meta.env.VITE_OPENAI_MODEL as string) || 'gpt-6-luna';
 
   const res = await fetch(endpoint, {
     method: 'POST',
@@ -33,8 +33,7 @@ export async function explainErrorViaOpenAI({ rawError, framework, apiKey, model
       messages: [
         { role: 'system', content: sys },
         { role: 'user', content: usr }
-      ],
-      temperature: 0.2
+      ]
     })
   });
 
